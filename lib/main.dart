@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bio_2/biometric_service.dart';
 
 void main() {
   runApp(const MyApp());
@@ -31,10 +32,30 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
+  int failCount = 0;
+  String status = "";
 
   void _incrementCounter() {
     setState(() {
       _counter++;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    BiometricService.events.listen((event) {
+      if (event == "onAuthFailed") {
+        setState(() {
+          failCount += 1; // Sumar intentos fallidos en Flutter
+          status = "Intento fallido";
+        });
+      } /*else if (event == "SUCCESS") {
+        setState(() {
+          status = "Éxito";
+        });
+      }*/
     });
   }
 
@@ -54,6 +75,23 @@ class _MyHomePageState extends State<MyHomePage> {
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
+            Text(
+              "Intentos fallidos: $failCount",
+              style: TextStyle(fontSize: 20),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () async {
+                status = await BiometricService.authenticate();
+                /*if (status == 'EXITO') {
+                  failCount = 0;
+                }*/
+                setState(() {});
+              },
+              child: Text("Autenticarse"),
+            ),
+            SizedBox(height: 20),
+            Text("Estado: $status", style: TextStyle(fontSize: 18)),
           ],
         ),
       ),
