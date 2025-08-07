@@ -50,15 +50,12 @@ class MainActivity : FlutterFragmentActivity() {
         biometricPrompt = BiometricPrompt(this, executor, object : BiometricPrompt.AuthenticationCallback() {
             
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                result.error(errorCode.toString(), errString.toString(), null)
+                result.error("onAuthError", errorCode.toString(), null)
             }
 
             override fun onAuthenticationFailed() {
                 eventSink?.success("onAuthFailed")
-                //result.success("onAuthSuccess")
 
-                //biometricPrompt.cancelAuthentication()
-                // Reiniciar biometría con retraso
                 Handler(Looper.getMainLooper()).postDelayed({
                     biometricPrompt.cancelAuthentication()
                     //startBiometric(result) // tu función que inicia el prompt

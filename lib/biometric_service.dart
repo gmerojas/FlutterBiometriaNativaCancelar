@@ -10,9 +10,13 @@ class BiometricService {
   static Future<String> authenticate() async {
     try {
       final result = await _methodChannel.invokeMethod('startBiometric');
-      return result; // "EXITO"
+      if (result == 'onAuthSuccess') {
+        return '0';
+      } else {
+        return '-1';
+      }
     } on PlatformException catch (e) {
-      return traduceError(e.code);
+      return e.message ?? '-1';
     }
   }
 
