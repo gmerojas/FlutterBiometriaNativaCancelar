@@ -1,30 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter_bio_2/biometric_service.dart';
+import 'package:flutter_bio_2/biometric_provider/biometric_state.dart';
+import 'package:flutter_bio_2/services/biometric_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-// Estados posibles
-enum Estado { inicial, success, failed, cancel, error }
-
-class BiometricState {
-  final Estado estado;
-  final String mensaje;
-  final int fallos;
-
-  BiometricState({
-    required this.estado,
-    this.mensaje = 'Inicio',
-    this.fallos = 0,
-  });
-
-  BiometricState copyWith({Estado? estado, String? mensaje, int? fallos}) {
-    return BiometricState(
-      estado: estado ?? this.estado,
-      mensaje: mensaje ?? this.mensaje,
-      fallos: fallos ?? this.fallos,
-    );
-  }
-}
 
 class BiometricNotifier extends StateNotifier<BiometricState> {
   StreamSubscription<String>? _subscription;
